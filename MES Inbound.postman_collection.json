@@ -1,0 +1,103 @@
+{
+	"info": {
+		"_postman_id": "91939742-7abe-4ddf-b27a-c075c81a64a5",
+		"name": "MES Inbound",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27200422"
+	},
+	"item": [
+		{
+			"name": "Route Card",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"_companyId\": \"USMF\",\r\n\t\"_messageQueue\": \"JmgMES3P\",\r\n\t\"_messageType\": \"ProdProductionOrderRouteCard\",\r\n\t\"_messageContent\": \r\n    \"{\\\"ProductionOrderNumber\\\":\\\"PC-USMF-0001246\\\",\\\"JournalNameId\\\":null,\\\"RouteCardLines\\\":[{\\\"OperationNumber\\\":40,\\\"OperationPriority\\\":null,\\\"OperationId\\\":\\\"R000009132\\\",\\\"OperationsResourceId\\\":\\\"PM20\\\",\\\"Worker\\\":null,\\\"HoursRouteCostCategoryId\\\":\\\"CTCG\\\",\\\"QuantityRouteCostCategoryId\\\":\\\"CTCG\\\",\\\"HourlyRate\\\":null,\\\"Hours\\\":0.189959166666667,\\\"GoodQuantity\\\":0.0,\\\"ErrorQuantity\\\":null,\\\"CatchWeightGoodQuantity\\\":null,\\\"CatchWeightErrorQuantity\\\":null,\\\"QuantityPrice\\\":null,\\\"ProcessingPercentage\\\":null,\\\"ConsumptionDate\\\":\\\"2025-10-23T14:43:01.62\\\",\\\"TaskType\\\":\\\"Setup\\\",\\\"ErrorCause\\\":null,\\\"OperationCompleted\\\":\\\"Yes\\\",\\\"BOMConsumption\\\":null,\\\"ReportAsFinished\\\":null}]}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://FOURL/api/services/SysMessageServices/SysMessageService/SendMessage",
+					"protocol": "https",
+					"host": [
+						"FOURL"
+					],
+					"path": [
+						"api",
+						"services",
+						"SysMessageServices",
+						"SysMessageService",
+						"SendMessage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "RAF",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"_companyId\": \"USMF\",\r\n\t\"_messageQueue\": \"JmgMES3P\",\r\n\t\"_messageType\": \"ProdProductionOrderReportFinished\",\r\n\t\"_messageContent\": \r\n    \"{\\\"ProductionOrderNumber\\\":\\\"PC-USMF-0000247\\\",\\\"ReportFinishedLines\\\":[{\\\"LineNumber\\\":1.0,\\\"ItemNumber\\\":\\\"Item408-10\\\",\\\"ProductionType\\\":\\\"BOM\\\",\\\"ReportedErrorQuantity\\\":0,\\\"ReportedGoodQuantity\\\":50,\\\"ReportedErrorCatchWeightQuantity\\\":0.0,\\\"ReportedGoodCatchWeightQuantity\\\":0.0,\\\"AcceptError\\\":null,\\\"ErrorCause\\\":null,\\\"ExecutedDateTime\\\":\\\"2025-11-04 14:02:14.444648\\\",\\\"ReportAsFinishedDate\\\":\\\"2025-11-04 14:02:14.47589\\\",\\\"AutomaticBOMConsumptionRule\\\":\\\"Never\\\",\\\"AutomaticRouteConsumptionRule\\\":\\\"Never\\\",\\\"RespectFlushingPrincipleDuringOverproduction\\\":null,\\\"JournalNameId\\\":\\\"Finish\\\",\\\"PickingListJournalNameId\\\":\\\"Pick\\\",\\\"RouteCardJournalNameId\\\":\\\"Route\\\",\\\"FromOperationNumber\\\":null,\\\"ToOperationNumber\\\":null,\\\"InventoryLotId\\\":\\\"LOT-USMF-0008373\\\",\\\"BaseValue\\\":null,\\\"EndJob\\\":\\\"Yes\\\",\\\"EndPickingList\\\":null,\\\"EndRouteCard\\\":\\\"Yes\\\",\\\"PostNow\\\":\\\"Yes\\\",\\\"AutoUpdate\\\":null,\\\"ProductColorId\\\":null,\\\"ProductConfigurationId\\\":null,\\\"ProductSizeId\\\":null,\\\"ProductStyleId\\\":null,\\\"ProductVersionId\\\":null,\\\"ItemBatchNumber\\\":\\\"041125-USMF-PO000014\\\",\\\"ProductSerialNumber\\\":null,\\\"LicensePlateNumber\\\":\\\"000LP-USMF-00033961\\\",\\\"InventoryStatusId\\\":\\\"A\\\",\\\"ProductionWarehouseId\\\":\\\"WH1\\\",\\\"ProductionSiteId\\\":\\\"Site01\\\",\\\"ProductionWarehouseLocationId\\\":\\\"USMFLOC1\\\",\\\"InventoryDimension1\\\":\\\"000003221\\\",\\\"InventoryDimension2\\\":null,\\\"InventoryDimension3\\\":25000,\\\"InventoryDimension4\\\":null,\\\"InventoryDimension5\\\":null,\\\"InventoryDimension6\\\":null,\\\"InventoryDimension7\\\":null,\\\"InventoryDimension8\\\":null,\\\"InventoryDimension9\\\":null,\\\"InventoryDimension10\\\":\\\"2,000.00\\\",\\\"InventoryDimension11\\\":null,\\\"InventoryDimension12\\\":null}]}\" \r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://FOURL/api/services/SysMessageServices/SysMessageService/SendMessage",
+					"protocol": "https",
+					"host": [
+						"FOURL"
+					],
+					"path": [
+						"api",
+						"services",
+						"SysMessageServices",
+						"SysMessageService",
+						"SendMessage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Picking List",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"_companyId\": \"usmf\",\r\n    \"_messageQueue\": \"JmgMES3P\",\r\n    \"_messageType\": \"ProdProductionOrderPickingList\",\r\n    \"_messageContent\": \"{\\\"ProductionOrderNumber\\\":\\\"PC-USMF-0001246\\\",\\\"JournalNameId\\\":\\\"Pick\\\",\\\"PickingListLines\\\":[{\\\"ItemNumber\\\":\\\"AAA93\\\",\\\"ConsumptionBOMQuantity\\\":50,\\\"ProposalBOMQuantity\\\":50,\\\"ScrapBOMQuantity\\\":0,\\\"BOMUnitSymbol\\\":\\\"PCS\\\",\\\"ConsumptionInventoryQuantity\\\":50,\\\"ConsumptionDate\\\":\\\"2025-10-23T14:43:01.62\\\",\\\"OperationNumber\\\":null,\\\"LineNumber\\\":1,\\\"InventoryLotId\\\":\\\"LOT-USMF-0008374\\\",\\\"LicensePlateNumber\\\":\\\"LP-NL07-0003339\\\",\\\"InventoryStatusId\\\":\\\"A\\\",\\\"ProductionWarehouseId\\\":\\\"WH1\\\",\\\"ProductionSiteId\\\":\\\"Site01\\\",\\\"ProductionWarehouseLocationId\\\":\\\"LOC01\\\"}]}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://FOURL/api/services/SysMessageServices/SysMessageService/SendMessage",
+					"protocol": "https",
+					"host": [
+						"FOURL"
+					],
+					"path": [
+						"api",
+						"services",
+						"SysMessageServices",
+						"SysMessageService",
+						"SendMessage"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
